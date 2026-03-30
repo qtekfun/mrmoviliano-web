@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>impresora 3D Archivos &#187; Mr. Moviliano</title>
+	<atom:link href="https://mrmoviliano.com/tag/impresora-3d/feed/" rel="self" type="application/rss+xml" />
+	<link></link>
+	<description>Para decidir, hay que tener varios puntos de vista. &#161;Nosotros somos el m&#225;s fresco!</description>
+	<lastBuildDate>Tue, 12 Jan 2021 15:17:12 +0000</lastBuildDate>
+	<language>es</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.9.4</generator>
+
+<image>
+	<url>https://mrmoviliano.com/wp-content/uploads/2020/04/cropped-cropped-logo-mrm-rrss-1-150x80.png</url>
+	<title>impresora 3D Archivos &#187; Mr. Moviliano</title>
+	<link></link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>OctoPrint Tutorial: Controlar remotamente nuestra impresora 3D (Parte 1)</title>
+		<link>https://mrmoviliano.com/octoprint-parte_1/</link>
+		
+		<dc:creator><![CDATA[Qtekfun]]></dc:creator>
+		<pubDate>Wed, 19 Jul 2017 10:00:05 +0000</pubDate>
+				<category><![CDATA[Análisis]]></category>
+		<category><![CDATA[Software]]></category>
+		<category><![CDATA[Tutoriales]]></category>
+		<category><![CDATA[impresora 3D]]></category>
+		<category><![CDATA[OctoPrint]]></category>
+		<category><![CDATA[Raspberry Pi]]></category>
+		<guid isPermaLink="false">https://mrmoviliano.com/?p=3886</guid>
+
+					<description><![CDATA[<p>Desde que me compré la Anet A8, me pareció un rollo tener que estar cargando las impresiones en una tarjeta, tener que ir a la impresora y ponerlo a imprimir. Si fuesen impresiones largas, todavía podría merecer la pena pero aun así no podría comprobar si una impresión falla, y pararlo para que no siga [&#8230;]</p>
+<p>La entrada <a href="https://mrmoviliano.com/octoprint-parte_1/">OctoPrint Tutorial: Controlar remotamente nuestra impresora 3D (Parte 1)</a> aparece primero en <a href="https://mrmoviliano.com">Mr. Moviliano</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>Desde que me compré la <strong>Anet A8</strong>, me pareció un rollo tener que estar cargando las impresiones en una tarjeta, tener que ir a la impresora y ponerlo a imprimir. Si fuesen impresiones largas, todavía podría merecer la pena pero aun así no podría comprobar si una impresión falla, y pararlo para que no siga gastando tiempo y material. Es por ello que estuve investigando posibles soluciones a mi problema y encontré la solución: <strong>OctoPrint.</strong></p>
+<p>Para ello necesitamos una Raspberry Pi con acceso a internet, ya sea por cable o por WIFI), ya que,<strong> OctoPrint es un sistema operativo Raspbian modificado para controlar impresoras 3D.</strong> Con OctoPrint podremos:</p>
+<ul>
+<li>Controlar la impresora 3D. Temperatura, movimiento de los ejes e incluso encendido y apagado de la misma.</li>
+<li>Subir archivos a la Raspberry Pi e imprimir desde allí.</li>
+<li>Monitorizar las impresiones mediante Webcam o por Telegram.</li>
+</ul>
+<h2>Instalando OctoPrint, tutorial para todos</h2>
+<p>En primer lugar, quería hacer una mención especial a los dos blogs sobre los que he aprendido a hacer esto: <a href="https://lisergio.wordpress.com" target="_blank" rel="noopener noreferrer">lisergio</a> y 3dinvasion. Os dejaré los enlaces más abajo de sus tutoriales. Ahora comencemos con la instalación de OctoPrint.</p>
+<p>¿Qué vamos a necesitar?</p>
+<ul>
+<li>Una impresora 3D (claro jaja)</li>
+<li>Una Raspberry Pi (la 3 tiene WIFI, al resto se les puede añadir con un dongle WIFI).</li>
+<li>Una tarjeta SD de al menos 8Gb, se recomienda que sea de clase 10.</li>
+<li>Una webcam o una Pi Camera (opcional pero para mí es obligatorio).</li>
+</ul>
+<p>Para empezar, debemos descargar la imagen de la <a href="http://octoprint.org" target="_blank" rel="noopener noreferrer">página web oficial</a> y grabarlo en la tarjeta SD.</p>
+<p><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/win32diskimager.png"><img decoding="async" class="aligncenter wp-image-3890 size-medium" title="camara_octoprint" src="https://mrmoviliano.com/wp-content/uploads/2017/07/win32diskimager-300x151.png" alt="" width="300" height="151" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/win32diskimager-300x151.png 300w, https://mrmoviliano.com/wp-content/uploads/2017/07/win32diskimager.png 406w" sizes="(max-width: 300px) 100vw, 300px" /></a></p>
+<p>Tenemos dos formas este Octoprint tutorial y de conectar la Raspberry Pi a Internet. Mediante un cable de red o mediante WIFI. Este paso solo es recomendable si vamos a conectar mediante WIFI, ya que, si no necesitaremos un cable de red obligatoriamente o conectar un teclado y una pantalla a la Raspberry para poner la conexión del WIFI.</p>
+<p>Con la tarjeta SD aun en el ordenador, accedemos a sus archivos y editamos el archivo <strong>“octopi-network.txt”</strong>. En él, debemos eliminar las almohadillas de uno de los bloques encabezados por algo similar a “iface wlan0 inet manual”. Creo que no es necesario que sea wlan0 pero al menos sé que así funciona. Las almohadillas del fichero indican comentarios, es decir, código sin efecto práctico, así que no os preocupéis por el resto de texto con almohadillas, ya que no influye para nada. Después, debemos indicar el nombre de vuestro WIFI y su contraseña según la seguridad de la red, siendo recomendable WAP/WPA2.</p>
+<figure id="attachment_3892" aria-describedby="caption-attachment-3892" style="width: 599px" class="wp-caption aligncenter"><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/Config_wifi_extraido_3D_invasion.png"><img fetchpriority="high" decoding="async" class="wp-image-3892 size-full" title="octoprint tutorial" src="https://mrmoviliano.com/wp-content/uploads/2017/07/Config_wifi_extraido_3D_invasion.png" alt="" width="599" height="97" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/Config_wifi_extraido_3D_invasion.png 599w, https://mrmoviliano.com/wp-content/uploads/2017/07/Config_wifi_extraido_3D_invasion-300x49.png 300w" sizes="(max-width: 599px) 100vw, 599px" /></a><figcaption id="caption-attachment-3892" class="wp-caption-text">Extraido del articulo de 3DINVASION</figcaption></figure>
+<h2>Configurando el Sistema Operativo</h2>
+<p>¡Enhorabuena! Ya tienes OctoPrint en tu Raspberry Pi. Ahora vamos a realizar la configuración por defecto que se haría con un Sistema Operativo Raspbian. Vamos a poner ya la SD en la Raspberry y la encenderemos. Si todo ha ido bien, se conectará a Internet ya sea por cable o por WIFI.</p>
+<p>Esta primera configuración se puede realizar de dos formas, mediante un cable de red, un teclado USB y una pantalla o por una conexión SSH. Si tenéis todo lo primero, conectadlo todo antes de encender la Raspberry.</p>
+<h3>Para los que no tienen nada</h3>
+<p>Para los que no dispongan de ello, lo primero será conectarnos mediante una conexión SSH a la Raspberry. Necesitaremos dos cosas, conocer la IP de nuestra Raspberry y una forma de realizar dichas conexiones. Si estamos en Windows, yo le tengo cariño al programa MobaXterm, aunque mucha gente recomienda Putty, ambos gratuitos.</p>
+<p>Para conocer la IP de de la Raspberry, podéis acceder a vuestro Modem y ver cuál es. Puede que venga referenciada como Octopi.local o algo similar. Si os da problemas o no os cuadra algo, con los programas para las conexiones que os he dicho antes, podéis realizar todo tipo de  comandos de Linux para escanear puertos y descubrir la IP por otros métodos.</p>
+<p>Una vez sabemos la IP, nos conectaremos con el usuario  y contraseña por defecto, <strong>pi-raspberry</strong>, de la siguiente forma: ssh pi@”IP de la Raspberry”. A continuación os pedirá la contraseña y ya estemos dentro.</p>
+<p>Una vez dentro, pondremos <strong>“raspi-config” </strong>y nos abrirá la pantalla de configuración de raspi-config.</p>
+<h3>Ya conectados a la Raspberry</h3>
+<p>Debemos ejecutar la opción <strong>“expand filesystem” </strong>para que OctoPrint pueda usar todo el espacio disponible en la tarjeta. Tambien es recomendable cambiar la contraseña del usuario con <strong>“change user password”</strong>, de esta forma la contraseña por defecto estará cambiada y será mucho más difícil que nadie se conecte por SSH a nuestra Raspberry. También podréis cambiar la hora, la zona horaria y el idioma del teclado pero creo que es secundario.</p>
+<p><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/Raspi_config_lisergio.jpg"><img decoding="async" class="aligncenter wp-image-3893 size-full" title="octoprint tutorial" src="https://mrmoviliano.com/wp-content/uploads/2017/07/Raspi_config_lisergio.jpg" alt="" width="549" height="169" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/Raspi_config_lisergio.jpg 549w, https://mrmoviliano.com/wp-content/uploads/2017/07/Raspi_config_lisergio-300x92.jpg 300w" sizes="(max-width: 549px) 100vw, 549px" /></a></p>
+<p>Una vez esté todo, ponemos en un navegador <strong>“Octopi.local” </strong>o directamente la IP de la Raspberry y podremos ver la interfaz de OctoPrint.</p>
+<h2>Primeros pasos en nuestro Octoprint Tutorial</h2>
+<p>Lo primero que nos pedirá será registrarnos, poniendo nuestro usuario y contraseña. Esto permite que tengamos acceso para controlar la impresora, si no estuviésemos logeados entonces solo podríamos mirar. Una vez hecho eso, nos pedirá actualizar y ya podremos empezar a jugar con la impresora.</p>
+<p><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/main_window_octoprint.png"><img loading="lazy" decoding="async" class="aligncenter wp-image-3889" title="Octoprint Tutorial" src="https://mrmoviliano.com/wp-content/uploads/2017/07/main_window_octoprint.png" alt="Octoprint Tutorial" width="774" height="500" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/main_window_octoprint.png 980w, https://mrmoviliano.com/wp-content/uploads/2017/07/main_window_octoprint-300x194.png 300w, https://mrmoviliano.com/wp-content/uploads/2017/07/main_window_octoprint-768x496.png 768w" sizes="auto, (max-width: 774px) 100vw, 774px" /></a></p>
+<p>En la parte izquierda de la pantalla principal, ahora vemos que está conectada, pero para conectarse tan solo necesitamos seleccionar el puerto USB concreto al que hayamos conectado el cable USB de la impresora a la Raspberry Pi.</p>
+<p>En esta pantalla principal tambien vemos el estado de las impresiones que estamos haciendo y la lista de archivos gcode a imprimir. Si, podemos subir tantos como queramos ya que se guardarán en la Raspberry pero tendremos que ir imprimiendo uno a uno.</p>
+<h2>¿Qué vemos y que nos permite hacer OctoPrint?</h2>
+<p>Después tenemos las diferentes pestañas. En la de <strong>Temperatura</strong>, controlamos la temperatura del estrusor y cama caliente a la que vemos cómo evoluciona la temperatura tanto en tiempo real como con el tiempo.</p>
+<p>En la parte de <strong>Control</strong>, podemos manejar la impresora a nuestro antojo. Eso es útil para labores de mantenimiento, comprobar que pasa bien el filamento, etc. Tambien podremos ver lo que muestra lo que ve la cámara si le ponemos una a la Raspberry. Sin duda, mi función principal.</p>
+<p><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/camara_octoprint.png"><img loading="lazy" decoding="async" class="wp-image-4385 aligncenter" title="camara_octoprint" src="https://mrmoviliano.com/wp-content/uploads/2017/07/camara_octoprint.png" alt="camara_octoprint" width="624" height="500" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/camara_octoprint.png 774w, https://mrmoviliano.com/wp-content/uploads/2017/07/camara_octoprint-300x240.png 300w, https://mrmoviliano.com/wp-content/uploads/2017/07/camara_octoprint-768x615.png 768w" sizes="auto, (max-width: 624px) 100vw, 624px" /></a></p>
+<p>En la parte de <strong>GCodeViewe</strong>r, vemos los trazos que debería hacer de forma teorica la impresora. Tambien podemos ver las capas previas y futuras para ver la evolución completa de la impresión del diseño.</p>
+<p><a href="https://mrmoviliano.com/wp-content/uploads/2017/07/gcode_viewer_octoprint.png"><img loading="lazy" decoding="async" class="aligncenter wp-image-3888" title="Octoprint Tutorial" src="https://mrmoviliano.com/wp-content/uploads/2017/07/gcode_viewer_octoprint.png" alt="Octoprint Tutorial" width="621" height="500" srcset="https://mrmoviliano.com/wp-content/uploads/2017/07/gcode_viewer_octoprint.png 791w, https://mrmoviliano.com/wp-content/uploads/2017/07/gcode_viewer_octoprint-300x242.png 300w, https://mrmoviliano.com/wp-content/uploads/2017/07/gcode_viewer_octoprint-768x618.png 768w" sizes="auto, (max-width: 621px) 100vw, 621px" /></a></p>
+<p>La pestaña <strong>Terminal</strong> muestra las instrucciones máquina que recibe la impresora.</p>
+<p>Por último, <strong>Timelapse</strong> permite configurar la cámara web para que vaya haciendo fotos cada cierto tiempo o para grabar un video rápido de lo que ha sido la impresión. Si os encanta presumir de vuestras impresiones, esto os encantará.</p>
+<p>La pestaña de <strong>History </strong>forma parte de un plugin, de los que hablaremos en el siguiente capítulo, pero básicamente permite ver la tasa de acierto/fallo en las impresiones y llevar un conteo del filamento gastado y el coste (si le indicamos lo que nos cuesta cada rollo de filamento) de cada impresión.</p>
+<p>Bueno, esto es todo por ahora. Sé que nos quedan cosas por ver pero el artículo iba a quedar muy extenso. En la siguiente parte, veremos cómo controlar el encendido y las luces, los plugins y el acceso remoto desde fuera de nuestra red local de Internet.</p>
+<p>Espero que os haya gustado esta primera parte y os haya picado la curiosidad de seguir mirando cómo hacer que nuestra impresora sea autónoma. <a href="https://mrmoviliano.com/5096tutorial-octoprint-ayuda-guia/" target="_blank" rel="noopener noreferrer"><strong>Aquí puedes leer la segunda parte de nuestro tutorial de Octoprint.</strong></a> ¡Nos vemos en el siguiente artículo de Mr. Moviliano!</p>
+<h3>Tutoriales referenciados</h3>
+<p>Articulo de lisergio</p>
+<p>Articulo de 3dinvasion</p>
+
+
+
+<p>La entrada <a href="https://mrmoviliano.com/octoprint-parte_1/">OctoPrint Tutorial: Controlar remotamente nuestra impresora 3D (Parte 1)</a> aparece primero en <a href="https://mrmoviliano.com">Mr. Moviliano</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>
